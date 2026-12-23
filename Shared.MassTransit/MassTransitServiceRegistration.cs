@@ -12,10 +12,13 @@ public static class MassTransitServiceRegistration
         ushort port,
         string virtualHost,
         string username,
-        string password)
+        string password,
+        Action<IBusRegistrationConfigurator>? configure = null)
     {
         services.AddMassTransit(x =>
         {
+            configure?.Invoke(x);
+
             x.UsingRabbitMq((_, cfg) =>
             {
                 cfg.Host(host, port, virtualHost, h =>

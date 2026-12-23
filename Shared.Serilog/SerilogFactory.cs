@@ -9,9 +9,8 @@ namespace Shared.Serilog
 {
     public static class SerilogFactory
     {
-        public static Logger CreateLogger(string appName)
+        public static Logger CreateLogger(string appName, string? environment = null)
         {
-            var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
             if (string.IsNullOrEmpty(environment)) environment = "UnKnown";
 
             var loggerConfiguration = new LoggerConfiguration()
