@@ -1,8 +1,9 @@
 namespace Shared.Core.Messaging;
 
-public class Inbox 
+public class Inbox
 {
-	public Guid EventId { get; set; }
+	public string EventId { get; set; } = string.Empty;
 	public string ConsumerName { get; set; } = string.Empty;
-	public DateTime ConsumedAt { get; set; } = DateTime.UtcNow;
+	public string PayLoad { get; set; } = string.Empty;
+	public DateTime CreatedAt { get; set; }
 }
