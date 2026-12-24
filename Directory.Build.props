@@ -1,0 +1,20 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Every build also produces a NuGet package for each project. -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+
+    <!-- One version for all packages, so their dependencies on each other always match. -->
+    <Version>1.0.0</Version>
+
+    <!-- The prefix avoids clashes with public packages such as "Shared.Core" on nuget.org. -->
+    <PackageId>FinanceSystem.$(MSBuildProjectName)</PackageId>
+
+    <!-- Keeps debug symbols inside the DLL, so you can step into this code from other solutions. -->
+    <DebugType>embedded</DebugType>
+
+    <!-- Folder feed the packages are copied to. Override with -p:LocalNuGetFeed=... or an environment variable. -->
+    <LocalNuGetFeed Condition="'$(LocalNuGetFeed)' == ''">$([System.IO.Path]::Combine($([System.Environment]::GetFolderPath(SpecialFolder.UserProfile)), '.nuget', 'local-feed'))</LocalNuGetFeed>
+  </PropertyGroup>
+
+</Project>

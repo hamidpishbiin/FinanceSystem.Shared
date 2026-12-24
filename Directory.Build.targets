@@ -1,0 +1,18 @@
+<Project>
+
+  <Target Name="PublishToLocalNuGetFeed" AfterTargets="Pack" Condition="'$(IsPackable)' != 'false'">
+    <ItemGroup>
+      <_LocalPackage Include="@(NuGetPackOutput)" Condition="'%(Extension)' == '.nupkg'" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(LocalNuGetFeed)" />
+    <Copy SourceFiles="@(_LocalPackage)" DestinationFolder="$(LocalNuGetFeed)" />
+
+    <!-- NuGet never re-reads a version it has already extracted, so remove the cached copy of this one. -->
+    <RemoveDir Condition="'$(NuGetPackageRoot)' != ''"
+               Directories="$([System.IO.Path]::Combine('$(NuGetPackageRoot)', '$(PackageId.ToLowerInvariant())', '$(PackageVersion.ToLowerInvariant())'))" />
+
+    <Message Importance="high" Text="$(PackageId) $(PackageVersion) -> $(LocalNuGetFeed)" />
+  </Target>
+
+</Project>
