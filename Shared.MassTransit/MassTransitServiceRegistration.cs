@@ -19,20 +19,20 @@ public static class MassTransitServiceRegistration
         {
             configure?.Invoke(x);
 
-            x.UsingRabbitMq((_, cfg) =>
+            x.UsingRabbitMq((context, cfg) =>
             {
                 cfg.Host(host, port, virtualHost, h =>
                 {
                     h.Username(username);
                     h.Password(password);
                 });
+
+                cfg.ConfigureEndpoints(context);
             });
         });
 
         services.Configure<MassTransitHostOptions>(o => o.WaitUntilStarted = true);
-
-        services.AddSingleton<IIntegrationEventPublisher, IntegrationEventPublisher>();
-
+        
         return services;
     }
 }
